@@ -1,6 +1,6 @@
 # PRÁCTICA 5 - MAPEO LÁSER (OCCUPANCY GRID MAPPING)
 
-<img width="1060" height="869" alt="image" src="https://github.com/user-attachments/assets/8dd4774f-5123-4487-988d-b5afb6edfc35" />
+<img width="1060" height="869" alt="image" src="https://github.com/user-attachments/assets/971f1d98-e58c-484a-bdb1-d082ecee1500" />
 
 El objetivo de esta práctica consiste en implementar un sistema de navegación reactiva y mapeo autónomo para un robot móvil en un entorno de almacén desconocido. Mediante el algoritmo de rejilla de ocupación probabilística (**Occupancy Grid Mapping**) basado en representación **log-odds** y las lecturas de un sensor **LIDAR** de 360°, el robot explora el entorno evitando obstáculos mientras construye y actualiza en tiempo real un mapa bidimensional de ocupación.
 

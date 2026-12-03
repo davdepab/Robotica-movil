@@ -40,3 +40,5 @@ Para recorrer el almacén sin colisionar, el barrido láser se divide en tres co
 Se muestran varios vídeos ejecutando la simulación sobre los distintos escenarios del ejercicio, abarcando los dos entornos de almacén (uno pequeño y otro grande) con diferentes niveles de ruido en la odometría ordenados de menor a mayor (bajo, medio y alto), comprobando cómo el robot explora los pasillos y cómo afecta la deriva acumulada a la reconstrucción del mapa:
 
 ### [Almacén Pequeño (Ruido Bajo)](https://youtu.be/nq0durWPmKQ)
+### [Almacén Pequeño (Ruido Medio)](https://youtu.be/gspJ8M9bIlE)
+### [Almacén Pequeño (Ruido Alto)](https://youtu.be/7bdgKSThSD4)

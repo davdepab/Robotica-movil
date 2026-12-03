@@ -1,6 +1,7 @@
-# PRÁCTICA 5 - MAPEO LÁSER (OCCUPANCY GRID MAPPING)
+# PRÁCTICA 5 - MAPEO LÁSER (OCCUPANCY GRID MAPPING)  
 
-<img width="1060" height="869" alt="image" src="https://github.com/user-attachments/assets/971f1d98-e58c-484a-bdb1-d082ecee1500" />
+<img width="2720" height="1530" alt="image" src="https://github.com/user-attachments/assets/c4a179ba-505f-48d0-bcb6-d0a7ea166039" />  
+
 
 El objetivo de esta práctica consiste en implementar un sistema de navegación reactiva y mapeo autónomo para un robot móvil en un entorno de almacén desconocido. Mediante el algoritmo de rejilla de ocupación probabilística (**Occupancy Grid Mapping**) basado en representación **log-odds** y las lecturas de un sensor **LIDAR** de 360°, el robot explora el entorno evitando obstáculos mientras construye y actualiza en tiempo real un mapa bidimensional de ocupación.
 
@@ -10,13 +11,11 @@ En primer lugar, inicializo la matriz bidimensional `log_odds_map` con dimension
 
 Dentro del bucle infinito regulado por **Frequency.tick()**, obtengo la pose estimada del robot mediante **HAL.getOdom()** y la transformo a coordenadas de celda en la matriz utilizando **WebGUI.poseToMap()**. A continuación, leo el barrido de distancias del sensor con **HAL.getLaserData()**, filtro los rayos inválidos, calculo los ángulos respecto al frente del vehículo y proyecto cada haz sobre la rejilla mediante interpolación lineal con **np.linspace()** para actualizar las probabilidades de ocupación.
 
-*FOTO
-
 Finalmente, el sistema evalúa las distancias mínimas en los sectores frontal, izquierdo y derecho para comandar las velocidades lineal y angular con **HAL.setV()** y **HAL.setW()**. Cuando el robot avanza en línea recta, convierte la matriz de *log-odds* a probabilidades y la escala a niveles de gris (`0` a `255`) para renderizar el mapa en tiempo real mediante **WebGUI.setUserMap()**.
 
 ## MAPEO PROBABILÍSTICO Y EXPLORACIÓN:
 
-*FOTO
+<img width="1060" height="869" alt="image" src="https://github.com/user-attachments/assets/971f1d98-e58c-484a-bdb1-d082ecee1500" />  
 
 El sistema divide su funcionamiento en tres bloques principales: actualización bayesiana de la rejilla en espacio logarítmico, trazado discretizado de rayos láser y control reactivo de exploración.
 
@@ -43,3 +42,13 @@ Se muestran varios vídeos ejecutando la simulación sobre los distintos escenar
 ### [Almacén Pequeño (Ruido Medio)](https://youtu.be/gspJ8M9bIlE)
 ### [Almacén Pequeño (Ruido Alto)](https://youtu.be/7bdgKSThSD4)
 ### [Almacén Grande (Ruido Bajo)](https://youtu.be/JCHTpzTUeVc)
+
+### MAPAS OBTENIDOS:  
+
+Como se aprecia en la comparativa, a medida que aumenta el nivel de ruido en la odometría (HAL.getOdom()), la deriva acumulada provoca una progresiva distorsión y desalineación en los muros proyectados, llegando a generar un mapa prácticamente inutilizable para la navegación en el escenario de ruido alto. Este comportamiento evidencia el impacto del error acumulativo de la estimación odométrica frente a la posición real del robot proporcionada por HAL.getPose3d():   
+####Figura 1. Proyección y distorsión del mapa de ocupación (Occupancy Grid) ante diferentes niveles de ruido en la odometría.
+<img width="3061" height="1312" alt="image" src="https://github.com/user-attachments/assets/9d59c107-7090-4656-86f9-b550fb1013ab" />  
+####Figura 2. Trazado de trayectorias y deriva odométrica acumulada según el nivel de ruido.
+<img width="3061" height="1312" alt="image" src="https://github.com/user-attachments/assets/68d49f55-0bda-4d50-b569-c25bc840f6c0" />
+
+

@@ -42,3 +42,4 @@ Se muestran varios vídeos ejecutando la simulación sobre los distintos escenar
 ### [Almacén Pequeño (Ruido Bajo)](https://youtu.be/nq0durWPmKQ)
 ### [Almacén Pequeño (Ruido Medio)](https://youtu.be/gspJ8M9bIlE)
 ### [Almacén Pequeño (Ruido Alto)](https://youtu.be/7bdgKSThSD4)
+### [Almacén Grande (Ruido Bajo)](https://youtu.be/JCHTpzTUeVc)

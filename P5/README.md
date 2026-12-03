@@ -48,6 +48,7 @@ Se muestran varios vídeos ejecutando la simulación sobre los distintos escenar
 Como se aprecia en la comparativa, a medida que aumenta el nivel de ruido en la odometría (HAL.getOdom()), la deriva acumulada provoca una progresiva distorsión y desalineación en los muros proyectados, llegando a generar un mapa prácticamente inutilizable para la navegación en el escenario de ruido alto. Este comportamiento evidencia el impacto del error acumulativo de la estimación odométrica frente a la posición real del robot proporcionada por HAL.getPose3d():   
 #### Figura 1. Proyección y distorsión del mapa de ocupación (Occupancy Grid) ante diferentes niveles de ruido en la odometría.
 <img width="3061" height="1312" alt="image" src="https://github.com/user-attachments/assets/9d59c107-7090-4656-86f9-b550fb1013ab" />  
+
 #### Figura 2. Trazado de trayectorias y deriva odométrica acumulada según el nivel de ruido.  
 <img width="3061" height="1312" alt="image" src="https://github.com/user-attachments/assets/68d49f55-0bda-4d50-b569-c25bc840f6c0" />
 

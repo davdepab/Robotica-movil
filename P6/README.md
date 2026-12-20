@@ -57,5 +57,5 @@ Inicialmente la nube de partículas se distribuye por toda la casa. Conforme el 
 
 <img width="320" height="248" alt="montecarlo" src="https://github.com/user-attachments/assets/44e430fc-5193-493b-bedb-cf4796731c37" />
 
-[Demostración de localización](https://youtube.com/shorts/zceu4shVQ8I?feature=share)
-[Demostración de relocalización tras secuestro](https://youtube.com/shorts/wshIQ-2AEek)
+### [Demostración de localización](https://youtube.com/shorts/zceu4shVQ8I?feature=share)
+### [Demostración de relocalización tras secuestro](https://youtube.com/shorts/wshIQ-2AEek)

@@ -53,7 +53,9 @@ Para la visualización, se llama a `WebGUI.showParticles()` tras cada actualizac
 
 ## Resultados y demostración
 
-Inicialmente la nube de partículas se distribuye por toda la casa. Conforme el robot avanza, gira y acumula nuevas observaciones láser, las hipótesis incompatibles con el entorno se eliminan y la población converge alrededor de la posición real.
+Inicialmente la nube de partículas se distribuye por toda la casa. Conforme el robot avanza, gira y acumula nuevas observaciones láser, las hipótesis incompatibles con el entorno se eliminan y la población converge alrededor de la posición real.  
+🔴 Robot real
+🟢 Estimación localización  
 
 <img width="526" height="410" alt="Screencastfrom2026-12-2014-22-40-ezgif com-video-to-gif-converter(1)" src="https://github.com/user-attachments/assets/2200d40b-40f5-4f96-815d-10442b8e757f" />
 

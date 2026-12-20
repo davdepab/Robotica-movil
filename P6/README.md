@@ -2,7 +2,7 @@
 
 En esta práctica se implementa un filtro de partículas adaptativo para que un robot móvil equipado con odometría y láser de 180º se autolocalice en un entorno doméstico conocido (`mapgrannyannie.png`). A diferencia de un enfoque reactivo puro, aquí el objetivo es estimar en cada instante la posición y orientación del robot manteniendo y actualizando un conjunto dinámico de hipótesis ponderadas.
 
-<img width="1344" height="756" alt="image" src="https://github.com/user-attachments/assets/3e05e422-e81e-4500-994c-7059cfed02bc" />
+<img width="1344" height="756" alt="image" src="https://github.com/user-attachments/assets/eda180b9-e388-4a18-87ff-8efbbddbc78f" />
 
 
 ## Planteamiento e inicialización del entorno

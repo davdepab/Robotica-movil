@@ -1,6 +1,6 @@
-# Práctica 6: Autolocalización Probabilística Montecarlo (MCL)
+# Práctica 6: Autolocalización Probabilística Montecarlo Adaptativo (AMCL)
 
-En esta práctica se implementa un filtro de partículas para que un robot móvil equipado con odometría y láser de 180º se autolocalice en un entorno doméstico conocido (`mapgrannyannie.png`). A diferencia de un enfoque reactivo puro, aquí el objetivo es estimar en cada instante la posición y orientación del robot manteniendo y actualizando un conjunto de hipótesis ponderadas.
+En esta práctica se implementa un filtro de partículas adaptativo para que un robot móvil equipado con odometría y láser de 180º se autolocalice en un entorno doméstico conocido (`mapgrannyannie.png`). A diferencia de un enfoque reactivo puro, aquí el objetivo es estimar en cada instante la posición y orientación del robot manteniendo y actualizando un conjunto dinámico de hipótesis ponderadas.
 
 <img width="1344" height="756" alt="image" src="https://github.com/user-attachments/assets/3e05e422-e81e-4500-994c-7059cfed02bc" />
 
@@ -14,9 +14,9 @@ Para que las partículas no nazcan pegadas a los bordes ni crucen obstáculos al
 - **`es_libre(px, py, margen=8)`**: exige que alrededor de la celda exista un área despejada de seguridad.
 - **`camino_libre(x0, y0, x1, y1)`**: muestrea el segmento entre la posición anterior y la nueva de cada partícula cada `0.01 m` para detectar si ha atravesado una pared.
 
-Las `N = 500` partículas iniciales se reparten de forma aleatoria y uniforme por las celdas válidas usando `WebGUI.mapToPose()`, con orientación aleatoria en `[−π, π]` y peso inicial `1 / N`. Para el resto de transformaciones entre el mundo de Gazebo y los píxeles del mapa (en `camino_libre()`, `raycast()` y el cálculo de pesos) se emplea directamente `WebGUI.poseToMap()`, utilizando únicamente la API pública del entorno.
+El número de partículas varía dinámicamente entre `N_MIN = 100` y `N_MAX = 500`, comenzando en `N = N_MAX` (`500`). Las partículas iniciales se reparten de forma aleatoria y uniforme por las celdas válidas usando `WebGUI.mapToPose()`, con orientación aleatoria en `[−π, π]` y peso inicial `1 / N`. Para el resto de transformaciones entre el mundo de Gazebo y los píxeles del mapa (en `camino_libre()`, `raycast()` y el cálculo de pesos) se emplea directamente `WebGUI.poseToMap()`, utilizando únicamente la API pública del entorno.
 
-## Ciclo de localización (MCL)
+## Ciclo de localización (AMCL)
 
 El bucle principal se ejecuta a `50 Hz`, pero el filtro únicamente se actualiza cuando el robot se ha desplazado lo suficiente (`abs(dist) > 0.05` o `abs(dyaw) > 0.08`) y dispone de lecturas láser válidas. En cada actualización se encadenan cuatro fases:
 
@@ -41,16 +41,18 @@ De este modo, las hipótesis coherentes con el mapa concentran casi todo el peso
 
 ### Normalización, reinicio y estimación de pose
 
-Se descartan las partículas con peso nulo. Si toda la población degenera (`total == 0.0` o no quedan partículas vivas), se reinicializan las `500` partículas en posiciones libres aleatorias. En caso contrario, los pesos se normalizan para que sumen `1.0`.
+Se descartan las partículas con peso nulo. Si toda la población degenera (`total == 0.0` o no quedan partículas vivas), se restablece `N = N_MAX` y se reinicializan las `500` partículas en posiciones libres aleatorias. En caso contrario, los pesos se normalizan para que sumen `1.0`.
 
 #### Reinicio de partículas debido a degeneración de la población:  
 <img width="518" height="404" alt="P6-Relocalizacintrasmoverelrobot-ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/62a79bba-b891-4d06-b4c8-a56f3f0d3d9f" />
 
 Para calcular la pose estimada que se envía a `WebGUI.showPosition()`, se toma la partícula de mayor peso y se promedian únicamente las partículas vivas situadas a menos de `1.0 m` de ella (mediante seno y coseno para el ángulo `yaw`). Esto evita que un modo secundario lejano desvíe la estimación final.
 
-### Remuestreo por ruleta
+### Población adaptativa y remuestreo por ruleta
 
-La nueva generación de `500` partículas se obtiene aplicando muestreo con reemplazo mediante suma acumulada de los pesos normalizados. Cada partícula elegida se copia con sus valores independientes y su peso vuelve a inicializarse a `1 / N`.
+Antes de remuestrear, se ajusta `N` en función de la dispersión ponderada de las partículas vivas respecto a la posición estimada (`est_x`, `est_y`): si `dispersion < 0.4`, la población baja a `N_MIN` (`100`) para reducir el coste computacional; si `dispersion > 1.2`, sube a `N_MAX` (`500`); y en el rango intermedio se escala linealmente entre ambos límites.
+
+La nueva generación de `N` partículas se obtiene aplicando muestreo con reemplazo mediante suma acumulada de los pesos normalizados. Cada partícula elegida se copia con sus valores independientes y su peso vuelve a inicializarse a `1 / N`.
 
 Para la visualización, se llama a `WebGUI.showParticles()` tras cada actualización y también cada `0.5 s` como refresco periódico, pasando peso `1.0` únicamente en el dibujo para garantizar que la nube se vea con claridad sobre el mapa.
 

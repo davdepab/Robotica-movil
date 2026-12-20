@@ -43,6 +43,9 @@ De este modo, las hipótesis coherentes con el mapa concentran casi todo el peso
 
 Se descartan las partículas con peso nulo. Si toda la población degenera (`total == 0.0` o no quedan partículas vivas), se reinicializan las `500` partículas en posiciones libres aleatorias. En caso contrario, los pesos se normalizan para que sumen `1.0`.
 
+#### Reinicio de partículas debido a degeneración de la población:  
+<img width="518" height="404" alt="P6-Relocalizacintrasmoverelrobot-ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/62a79bba-b891-4d06-b4c8-a56f3f0d3d9f" />
+
 Para calcular la pose estimada que se envía a `WebGUI.showPosition()`, se toma la partícula de mayor peso y se promedian únicamente las partículas vivas situadas a menos de `1.0 m` de ella (mediante seno y coseno para el ángulo `yaw`). Esto evita que un modo secundario lejano desvíe la estimación final.
 
 ### Remuestreo por ruleta

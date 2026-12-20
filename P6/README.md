@@ -55,7 +55,7 @@ Para la visualización, se llama a `WebGUI.showParticles()` tras cada actualizac
 
 Inicialmente la nube de partículas se distribuye por toda la casa. Conforme el robot avanza, gira y acumula nuevas observaciones láser, las hipótesis incompatibles con el entorno se eliminan y la población converge alrededor de la posición real.
 
-![Demostración de convergencia del filtro](<img width="320" height="248" alt="montecarlo" src="https://github.com/user-attachments/assets/44e430fc-5193-493b-bedb-cf4796731c37" />
-)
+<img width="320" height="248" alt="montecarlo" src="https://github.com/user-attachments/assets/44e430fc-5193-493b-bedb-cf4796731c37" />
 
-- **Vídeo de demostración:** [Enlace a YouTube](TU_ENLACE_AQUI)
+[Demostración de localización](https://youtube.com/shorts/zceu4shVQ8I?feature=share)
+[Demostración de relocalización tras secuestro](https://youtube.com/shorts/wshIQ-2AEek)
